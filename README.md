@@ -37,16 +37,6 @@ SPI NOR is separate. Only accessible as `/dev/mtdblock0` from booted Linux.
 
 ---
 
-## Recovery: MaskROM Mode
-
-When SPI is corrupted:
-1. Power off
-2. Hold recovery button
-3. Connect USB-C to PC
-4. Release button
-5. Use `rkdeveloptool` (Linux/Mac) or `RKDevTool` (Windows)
-
----
 
 ## Full Flash Procedure
 
@@ -100,9 +90,6 @@ sudo mount /dev/nvme0n1p1 /mnt && ls /mnt
 ---
 
 ## The Full Story
-
-December 23, 2025. Orange Pi 5 Plus 32GB on the desk.
-
 I searched for rkdevtoolkit on MacOS, expecting direct SPI NOR write. Forgot eMMC module was installed. Ran `wl 0`. It wrote to eMMC, not SPI — because `wl 0` targets first device in boot chain.
 
 Lesson learned: SPI NOR requires booting into Linux and targeting `/dev/mtdblock0` directly.
